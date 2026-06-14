@@ -1,7 +1,7 @@
-from textnode import TextNode
 import os
 import shutil
-from generatepage import generate_page, generate_pages_recursive
+import sys
+from generatepage import generate_pages_recursive
 
 
 def copy_source_to_destination(source, destination):
@@ -27,9 +27,12 @@ def main():
     #    url = "https://www.boot.dev"
     #    text_node = TextNode(text, link, url)
     #    print(text_node.__repr__())
+    basepath = "/"
+    if len(sys.argv) > 1:
+        basepath = sys.argv[1]
 
     copy_source_to_destination('static', 'public')
-    generate_pages_recursive('content', 'template.html', 'public')
+    generate_pages_recursive('content', 'template.html', 'public', basepath)
 
 
 if __name__ == "__main__":
