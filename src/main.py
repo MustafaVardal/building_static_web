@@ -31,8 +31,8 @@ def main():
     if len(sys.argv) > 1:
         basepath = sys.argv[1]
 
-    copy_source_to_destination('static', 'public')
-    generate_pages_recursive('content', 'template.html', 'public', basepath)
+    copy_source_to_destination('static', 'docs')
+    generate_pages_recursive('content', 'template.html', 'docs', basepath)
 
 
 if __name__ == "__main__":
